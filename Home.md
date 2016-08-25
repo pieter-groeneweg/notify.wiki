@@ -2,12 +2,12 @@
 
 Notify sends messages on article creation or existing article editing in front end (site) and back end (admin).
 Messages are sent to:
-- category owners (aka the "created by" user)
+- category owner(s) (aka the "created by" user(s))
 - the user group(s) selected in the plugin parameters
 
 Messaging uses core messages functionality. User(s) receive an email a message has been sent.
 The email just contains the link to the message component list (com_messages) in the back end.
-User can open the message and see the url to the added or changed article. The url is admin link.
+User can open the message and see the URL to the added or changed article. The URL is an administrator link.
 
 ## "Don't shoot the messenger!"
 
@@ -18,4 +18,12 @@ This plugin just sends out the message. Use core ACL to create your workflow. ie
 - category gets notified and can open the article for edition and changes
 - category owner can also reply through com_messenger
 - ...
-- category owner can changes state and publish
+- category owner can change state and publish
+
+## Extra
+ 
+The messaging part in the code I copied from joomla plugin (/plugins/content/joomla/joomla.php) made some changes to it.
+
+When you use a plugin that suffixes your admin url with a query string for security reasons, that is not picked up by notify plugin.
+
+As always anything in the world can do with some improvement. Feel free to improve.
